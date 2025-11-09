@@ -1,0 +1,30 @@
+name: Matrix Build with Artifacts
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.9', '3.10', '3.11']
+    steps:
+      - name: matrix-be6683f
+        run: echo "Running matrix variant for Python ${{ matrix.python }}"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Generate build artifact
+        run: |
+          echo "Build output for Python ${{ matrix.python }}" > output.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-be6683f-python-${{ matrix.python }}
+          path: output.txt
